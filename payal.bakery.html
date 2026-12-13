@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payal's Bakery</title>
+
+    <style>
+
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #49332d;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #5c302e;
+            padding: 20px 7%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav h1 {
+            color: #ffcfb5;
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: #ffb995;
+        }
+
+        
+        .hero {
+            height: 550px;
+            background:
+            linear-gradient(rgba(0,0,0,0.4),
+            rgba(0,0,0,0.4)),
+            url("https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        
+        .btn {
+            display: inline-block;
+            background-color: #a94d48;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #71312f;
+            transform: scale(1.05);
+        }
+
+        /* About Section */
+        .about {
+            padding: 70px 10%;
+            text-align: center;
+        }
+
+        .about h2,
+        .products h2,
+        .contact h2 {
+            color: #8b403b;
+            font-size: 35px;
+            margin-bottom: 30px;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            text-align: left;
+        }
+
+        .about-content img {
+            width: 45%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .about-content h3 {
+            margin-bottom: 15px;
+            font-size: 25px;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Products Section */
+        .products {
+            background-color: #fff0e8;
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .subtitle {
+            margin-bottom: 35px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .product-card h3 {
+            color: #71312f;
+            margin: 15px 0 10px;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .product-card h4 {
+            color: #a94d48;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+       
+        .offers {
+            background-color: #713b38;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .offers h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .offers p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+       
+        .contact {
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 550px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact input,
+        .contact textarea {
+            padding: 14px;
+            border: 1px solid #d9b4a5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            line-height: 2;
+        }
+
+        
+        footer {
+            background-color: #4d2928;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-content img {
+                width: 100%;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    
+    <header>
+        <nav>
+            <h1>🍰 Payal's Bakery</h1>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+        <div>
+            <h2>Freshly Baked With Love ❤️</h2>
+
+            <p>
+                Welcome to Payal's Bakery!
+                Enjoy delicious cakes, pastries,
+                cookies and much more.
+            </p>
+
+            <a href="#products" class="btn">
+                Explore Our Bakery
+            </a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>About Us</h2>
+
+        <div class="about-content">
+
+            <img
+            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700"
+            alt="Bakery">
+
+            <div>
+                <h3>Welcome to Payal's Bakery</h3>
+
+                <p>
+                    We believe every celebration deserves
+                    something sweet. At Payal's Bakery,
+                    we prepare delicious bakery products
+                    with love and quality ingredients.
+                </p>
+
+                <p>
+                    From birthday cakes to crunchy cookies,
+                    we make every moment special.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+
+        <h2>Our Delicious Products</h2>
+
+        <p class="subtitle">
+            Taste the happiness in every bite!
+        </p>
+
+        <div class="product-container">
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500"
+                alt="Chocolate Cake">
+
+                <h3>Chocolate Cake</h3>
+                <p>Rich and creamy chocolate cake.</p>
+                <h4>₹450</h4>
+                <a href="#contact" class="btn">Order Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500"
+                alt="Cupcakes">
+
+                <h3>Vanilla Cupcakes</h3>
+                <p>Soft and delicious cupcakes.</p>
+                <h4>₹80</h4>
+                <a href="#contact" class="btn">Order Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500"
+                alt="Cookies">
+
+                <h3>Chocolate Cookies</h3>
+                <p>Crunchy chocolate chip cookies.</p>
+                <h4>₹120</h4>
+                <a href="#contact" class="btn">Order Now</a>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500"
+                alt="Pastries">
+
+                <h3>Fresh Pastries</h3>
+                <p>Delightful and creamy pastries.</p>
+                <h4>₹90</h4>
+                <a href="#contact" class="btn">Order Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Offers -->
+    <section class="offers" id="offers">
+
+        <h2>Special Offers 🎉</h2>
+
+        <p>
+            Get 20% OFF on your first order!
+        </p>
+
+        <a href="#contact" class="btn">
+            Grab Your Offer
+        </a>
+
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>We would love to make your day sweeter!</p>
+
+        <br>
+
+        <form>
+            <input type="text"
+            placeholder="Your Name" required>
+
+            <input type="email"
+            placeholder="Your Email" required>
+
+            <input type="tel"
+            placeholder="Your Phone Number">
+
+            <textarea rows="5"
+            placeholder="Your Message or Order Details"></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+        </form>
+
+        <div class="contact-info">
+            📍 Indore, Madhya Pradesh <br>
+            📧 payalsbakery@gmail.com <br>
+            📞 +91 9876543210
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>🍰 Payal's Bakery</h3>
+
+        <p>Made with ❤️ and lots of sweetness.</p>
+
+        <p>
+            © 2026 Payal's Bakery |
+            All Rights Reserved
+        </p>
+
+    </footer>
+
+</body>
+</html>
